@@ -266,6 +266,54 @@
   @media (prefers-reduced-motion:reduce){
     *{animation:none !important;transition:none !important}
   }
+
+  /* ---------- prize calendar view ---------- */
+  .cal-legend{display:flex;flex-wrap:wrap;gap:12px;margin:0 2px 10px;font-size:11.5px;color:var(--muted);font-weight:700}
+  .cal-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:0}
+  .cal-wd{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:5px}
+  .cal-wd span{text-align:center;font-size:11px;font-weight:800;color:var(--muted)}
+  .cal-wd span.sun{color:#CE6A5C}
+  .cal-wd span.sat{color:#5E76AE}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+  .cal-cell{min-height:76px;border-radius:12px;border:1px solid rgba(235,223,206,.9);background:#FBF7F0;padding:5px 4px;display:flex;flex-direction:column;gap:3px;overflow:hidden}
+  .cal-cell.empty{background:transparent;border-style:dashed;border-color:rgba(235,223,206,.75)}
+  .cal-cell.has{background:#FFFDF9;box-shadow:var(--shadow-sm)}
+  .cal-cell.pub{border-color:#CBD9EE;background:#F5F8FE}
+  .cal-cell.ig{border-color:#EFD0DA;background:#FEF7F9}
+  .cal-cell.yt{border-color:#DAD0F0;background:#F8F6FE}
+  .cal-cell.co{border-color:#EFDCBC;background:#FEFAF2}
+  .cal-d{font-size:10.5px;font-weight:900;color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .cal-d.sun{color:#CE6A5C}
+  .cal-d.sat{color:#5E76AE}
+  .cal-cell.has .cal-d{color:var(--wood)}
+  .cev{font-size:9.5px;font-weight:700;line-height:1.2;border-radius:6px;padding:2px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cev.pub{background:#E7EFFB;color:#3B5B8C}
+  .cev.ig{background:#FBEAEF;color:#9E4463}
+  .cev.yt{background:#EFEAFB;color:#5A478F}
+  .cev.co{background:#FAF0DF;color:#87632C}
+  .cal-more{font-size:9px;font-weight:900;color:var(--muted);padding-left:2px}
+  .cal-list{list-style:none;margin:0;padding:0}
+  .cal-n{display:none;font-size:9.5px;font-weight:900;color:var(--muted);letter-spacing:-.02em}
+  @media (max-width:560px){
+    .cal-cell{min-height:50px;padding:4px 3px;border-radius:10px}
+    .cal-d{font-size:10px}
+    .cev,.cal-more{display:none}
+    .cal-n{display:block}
+    .cal-cell.has .cal-n{color:var(--wood)}
+    .cal-und .why{display:none}
+  }
+  .cal-list li{display:flex;gap:9px;align-items:flex-start;padding:7px 2px;border-top:1px solid rgba(235,223,206,.75);font-size:12.5px;line-height:1.45}
+  .cal-list li:first-child{border-top:0}
+  .cal-list .dl{flex:0 0 62px;font-weight:900;color:var(--wood);font-variant-numeric:tabular-nums;font-size:12px}
+  .cal-list .nm b{font-weight:800}
+  .cal-list .nm span{color:var(--muted);font-weight:700;font-size:11px}
+  .cal-und{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+  .cal-und li{display:flex;gap:8px;align-items:baseline;font-size:12.5px;line-height:1.45}
+  .cal-und .dot{flex:0 0 auto;width:8px;height:8px;border-radius:50%;margin-top:5px}
+  .cal-und .mt{margin-left:auto;flex:0 0 auto;font-size:10.5px;font-weight:800;color:var(--muted);padding-left:6px}
+  .cal-und .why{color:var(--muted);font-size:11px;font-weight:700}
+  .cal-list .nm b.pub{color:#3B5B8C}.cal-list .nm b.ig{color:#9E4463}.cal-list .nm b.yt{color:#5A478F}.cal-list .nm b.co{color:#87632C}
+  .dot.pub{background:#6B8EC2}.dot.ig{background:#C97B94}.dot.yt{background:#8B7BC0}.dot.co{background:#C0914F}
 </style>
 </head>
 <body>
@@ -285,6 +333,7 @@
     <button class="tab is-active" data-view="map" role="tab" aria-selected="true" aria-controls="view-map">🗺️ 전체 지도</button>
     <button class="tab" data-view="command" role="tab" aria-selected="false" aria-controls="view-command">🎯 지휘실</button>
     <button class="tab" data-view="event" role="tab" aria-selected="false" aria-controls="view-event">📸 이벤트실</button>
+    <button class="tab" data-view="calendar" role="tab" aria-selected="false" aria-controls="view-calendar">📅 발표 캘린더</button>
     <button class="tab" data-view="sale" role="tab" aria-selected="false" aria-controls="view-sale">🛍️ 세일·공모전</button>
     <button class="tab" data-view="lounge" role="tab" aria-selected="false" aria-controls="view-lounge">☕ 라운지</button>
   </nav>
@@ -623,6 +672,66 @@
     </div>
   </section>
 
+  <!-- ================= CALENDAR ================= -->
+  <section class="view" id="view-calendar" role="tabpanel" aria-label="발표 캘린더">
+    <div class="sec-head">
+      <div>
+        <h2>📅 발표 캘린더</h2>
+        <p class="lead">11/30~12/1에 응모한 69건의 발표일을 한 장에 모았어요</p>
+      </div>
+      <span class="stamp">12월</span>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <span class="k">응모 완료</span>
+        <div class="v"><span class="num">69</span><span class="unit">건</span></div>
+        <p class="sub">인스타 34 · 공공기관 21<br>유튜브 9 · 기업 5</p>
+      </div>
+      <div class="stat">
+        <span class="k">발표일 확정</span>
+        <div class="v"><span class="num">38</span><span class="unit">건</span></div>
+        <p class="sub">12/9에 10건<br>발표일 미정 31건은 아래에</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h3>12월 발표 달력</h3>
+        <span class="hint">11/29 ~ 12/31 · 색 = 응모 채널</span>
+      </div>
+      <div class="cal-legend">
+        <span><i style="background:#6B8EC2"></i>공공기관</span>
+        <span><i style="background:#C97B94"></i>인스타</span>
+        <span><i style="background:#8B7BC0"></i>유튜브</span>
+        <span><i style="background:#C0914F"></i>기업</span>
+      </div>
+      <div class="cal-wd"><span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span></div>
+      <div class="cal-grid" id="calGrid" aria-label="12월 발표 달력"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h3>날짜별 발표 목록</h3>
+        <span class="hint">발표일이 확정된 38건</span>
+      </div>
+      <ul class="cal-list" id="calList"></ul>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h3>발표일 미정 31건</h3>
+        <span class="hint">개별 DM·문자·홈페이지 공지로 안내</span>
+      </div>
+      <ul class="cal-und" id="calUndated"></ul>
+    </div>
+
+    <div class="callout">
+      💡 발표일은 각 이벤트 공지·딜 목록에서 확인된 값이에요. 부분 완료(인증샷 미첨부 등)와 마감 건은 세지 않았습니다.
+    </div>
+  </section>
+
+
 </main>
 
 <footer class="wrap">
@@ -651,7 +760,7 @@
   };
 
   /* ---------- views / tabs ---------- */
-  var VIEWS = ["map", "command", "event", "sale", "lounge"];
+  var VIEWS = ["map", "command", "event", "calendar", "sale", "lounge"];
   var tabs = $$(".tab");
 
   function show(name, updateHash) {
@@ -805,6 +914,144 @@
   });
 
   renderTodos();
+
+
+  /* ---------- prize announcement calendar ---------- */
+  var CAL_CAT = { pub: "공공기관", ig: "인스타", yt: "유튜브", co: "기업" };
+  var CAL_DATED = [
+    { d: "2026-12-07", n: "한국전력 전력퀴즈", c: "pub", p: "투썸 아메리카노" },
+    { d: "2026-12-17", n: "퓨리얼 26주년 퀴즈", c: "co", p: "상품권·치킨 등 260명" },
+    { d: "2026-12-03", n: "콘텐츠진흥원 수요조사", c: "pub", p: "배민 1만원 200명" },
+    { d: "2026-12-23", n: "경기아트센터 만족도", c: "pub", p: "메가커피·굽네치킨" },
+    { d: "2026-12-11", n: "경기 봉공이 설문", c: "pub", p: "케이크·다이소 2만원" },
+    { d: "2026-12-07", n: "국토교통부 감사 캠페인", c: "yt", p: "배민 1만원 500명" },
+    { d: "2026-12-04", n: "국가정상화 교복제도", c: "yt", p: "장보기 3만 등 28명" },
+    { d: "2026-12-04", n: "국가정상화 하천·계곡", c: "yt", p: "장보기 3만 등 35명" },
+    { d: "2026-12-28", n: "정부 우리 아빠는", c: "yt", p: "상품권 115명" },
+    { d: "2026-12-17", n: "정부 국가정상화 티저", c: "yt", p: "총 75명" },
+    { d: "2026-12-05", n: "거창군 소개 이벤트", c: "yt", p: "네이버페이 1만 50명" },
+    { d: "2026-12-08", n: "한화솔루션 기술마스터", c: "yt", p: "스타벅스 10명" },
+    { d: "2026-12-09", n: "경기관광공사 만족도", c: "pub", p: "여기어때 5만 50명 등" },
+    { d: "2026-12-09", n: "정책브리핑 뉴스레터", c: "pub", p: "문화상품권 5만 10명 등" },
+    { d: "2026-12-09", n: "강릉시 만족도", c: "pub", p: "커피 1만 30명" },
+    { d: "2026-12-14", n: "국립중앙도서관 만족도", c: "pub", p: "커피 100명" },
+    { d: "2026-12-09", n: "백호돌이TV 만족도", c: "yt", p: "굽네·네이버페이 45명" },
+    { d: "2026-12-02", n: "원논엔드 립글로우", c: "ig", p: "립글로우 30명" },
+    { d: "2026-12-02", n: "김소스 고구마칩", c: "ig", p: "고구마칩 20명" },
+    { d: "2026-12-09", n: "돌하루팡 14주년", c: "ig", p: "메가커피 50명" },
+    { d: "2026-12-11", n: "광진구 SNS 댓글", c: "ig", p: "도미노·BBQ·메가 100명" },
+    { d: "2026-12-07", n: "KINSE 웰니스 습관", c: "ig", p: "발리 4박6일 등 201명" },
+    { d: "2026-12-07", n: "지그재그 블프", c: "ig", p: "1만 포인트 100명" },
+    { d: "2026-12-09", n: "장례문화진흥원 카드뉴스", c: "ig", p: "GS25 5천 50명" },
+    { d: "2026-12-09", n: "삼척시 수험생 응원", c: "ig", p: "GS25 1만 30명" },
+    { d: "2026-12-09", n: "윌라스토리 수상 축하", c: "ig", p: "스타벅스 30명" },
+    { d: "2026-12-10", n: "연암공과대 초성퀴즈", c: "ig", p: "메가커피 100명" },
+    { d: "2026-12-16", n: "키움증권 BBQ", c: "co", p: "BBQ 세트 300명" },
+    { d: "2026-12-09", n: "식약처 튼튼먹거리 설문", c: "ig", p: "편의점 5천 600명" },
+    { d: "2026-12-17", n: "고려대병원 2만 팔로워", c: "co", p: "기프티콘 100명" },
+    { d: "2026-12-21", n: "린나이몰 팔로우", c: "co", p: "올리브영 5천 200명" },
+    { d: "2026-12-16", n: "부산 연제구청 의견", c: "pub", p: "텐퍼센트 150명" },
+    { d: "2026-12-02", n: "청주무형유산 주소퀴즈", c: "ig", p: "BBQ·메가 53명" },
+    { d: "2026-12-08", n: "정부 주유권", c: "ig", p: "3천원 30명" },
+    { d: "2026-12-08", n: "정부 베이커리", c: "ig", p: "3천원 30명" },
+    { d: "2026-12-08", n: "정부 장보기", c: "ig", p: "5천원 30명" },
+    { d: "2026-12-04", n: "한국여성재단 온빛모아", c: "ig", p: "세럼·쿠션 30명" },
+    { d: "2026-12-09", n: "구세군 자선냄비", c: "ig", p: "스타벅스 50명" }
+  ];
+  var CAL_UNDATED = [
+    { n: "한국건설기술연구원 만족도", c: "pub", a: "발표일 공지 없음", m: "2026-11-30" },
+    { n: "서울시체육회 SSC 자음퀴즈", c: "pub", a: "당첨자 개별 연락", m: "2026-11-30" },
+    { n: "한국소비자원 참가격 퀴즈", c: "pub", a: "발표일 공지 없음", m: "2026-11-30" },
+    { n: "대구도시개발공사 청아람", c: "pub", a: "발표일 공지 없음", m: "2026-11-30" },
+    { n: "복지부 명칭 공모", c: "pub", a: "발표일 공지 없음", m: "2026-12-04" },
+    { n: "부산 시민열린마루 건의", c: "pub", a: "발표일 공지 없음", m: "2026-12-04" },
+    { n: "행안부 만족도 조사", c: "pub", a: "발표일 공지 없음", m: "2026-12-06" },
+    { n: "인천공항 사회공헌 설문", c: "pub", a: "12월 중 홈페이지 공지", m: "2026-12-09" },
+    { n: "이엠텍 SAPPHIRE 퀴즈", c: "co", a: "발표일 공지 없음", m: "2026-11-30" },
+    { n: "LG유플러스 TEAM SIMPLY", c: "yt", a: "발표일 공지 없음", m: "2026-12-01" },
+    { n: "도로교통공단 만족도", c: "pub", a: "발표일 공지 없음", m: "2026-12-11" },
+    { n: "바이오안전성 웹진 구독", c: "pub", a: "12월 발행 6호 웹진", m: "2026-12-06" },
+    { n: "인문360 만족도", c: "pub", a: "12월 중 개별 연락", m: "2026-12-10" },
+    { n: "중앙응급의료센터 만족도", c: "pub", a: "발표일 공지 없음", m: "2026-12-04" },
+    { n: "베베폼 겨울간식", c: "ig", a: "발표일 공지 없음", m: "2026-11-30" },
+    { n: "아동권리보장원 긍정양육", c: "ig", a: "발표일 공지 없음", m: "2026-12-01" },
+    { n: "한끼애 김장 반찬", c: "ig", a: "공식 계정 DM 개별 안내", m: "2026-12-02" },
+    { n: "부천아트센터 설문", c: "ig", a: "발표일 공지 없음", m: "2026-12-02" },
+    { n: "마더텅 수능 이벤트", c: "ig", a: "개별 문자 안내", m: "2026-12-02" },
+    { n: "한국석유공사 만족도", c: "ig", a: "발표일 공지 없음", m: "2026-12-06" },
+    { n: "서산시 만족도", c: "ig", a: "발표일 공지 없음", m: "2026-12-06" },
+    { n: "서울한방진흥센터", c: "ig", a: "발표일 공지 없음", m: "2026-12-01" },
+    { n: "맘스커리어", c: "ig", a: "발표일 공지 없음", m: "2026-12-01" },
+    { n: "5.18기념재단 기억퀴즈", c: "ig", a: "발표일 공지 없음", m: "2026-12-01" },
+    { n: "부산관광공사 SNS 최우수상", c: "ig", a: "발표일 공지 없음", m: "2026-12-01" },
+    { n: "대구 북구 SNS 수상", c: "ig", a: "발표일 공지 없음", m: "2026-12-01" },
+    { n: "서울동부혈액원", c: "ig", a: "발표일 공지 없음", m: "2026-12-01" },
+    { n: "NH농협생명 잘산템", c: "ig", a: "발표일 공지 없음", m: "2026-12-01" },
+    { n: "한화자산운용", c: "ig", a: "발표일 공지 없음", m: "2026-12-01" },
+    { n: "청년문화예술패스", c: "ig", a: "발표일 공지 없음", m: "2026-12-02" },
+    { n: "노사발전재단 컨퍼런스", c: "ig", a: "발표일 공지 없음", m: "2026-12-03" }
+  ];
+
+  (function renderCalendar() {
+    var grid = $("#calGrid");
+    if (!grid) { return; }
+
+    function pad(n) { return ("0" + n).slice(-2); }
+    function key(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+    function wdName(d) { return ["일", "월", "화", "수", "목", "금", "토"][d.getDay()]; }
+
+    var byDay = {};
+    CAL_DATED.forEach(function (e) { (byDay[e.d] = byDay[e.d] || []).push(e); });
+
+    var cells = [];
+    var cur = new Date(2026, 10, 29), last = new Date(2026, 11, 31);
+    while (cur <= last) { cells.push(new Date(cur.getTime())); cur.setDate(cur.getDate() + 1); }
+    while (cells.length % 7) { cells.push(null); }
+
+    var html = "";
+    cells.forEach(function (d) {
+      if (!d) { html += '<div class="cal-cell empty"></div>'; return; }
+      var evs = byDay[key(d)] || [];
+      var wd = d.getDay();
+      var tally = {};
+      evs.forEach(function (e) { tally[e.c] = (tally[e.c] || 0) + 1; });
+      var top = "";
+      Object.keys(tally).forEach(function (c) { if (!top || tally[c] > tally[top]) { top = c; } });
+      var cls = "cal-cell" + (evs.length ? " has " + top : (wd === 0 ? " sun" : wd === 6 ? " sat" : ""));
+      var label = (d.getMonth() === 10 ? "11/" : "") + d.getDate();
+      var tip = evs.length ? evs.map(function (e) { return e.n; }).join(", ") : "";
+      html += '<div class="' + cls + '" title="' + tip + '">';
+      html += '<div class="cal-d' + (wd === 0 ? " sun" : wd === 6 ? " sat" : "") + '">' + label + "</div>";
+      if (evs.length) { html += '<span class="cal-n">' + evs.length + "건</span>"; }
+      evs.slice(0, 3).forEach(function (e) {
+        html += '<span class="cev ' + e.c + '">' + e.n + "</span>";
+      });
+      if (evs.length > 3) { html += '<span class="cal-more">+' + (evs.length - 3) + "건</span>"; }
+      html += "</div>";
+    });
+    grid.innerHTML = html;
+
+    var listEl = $("#calList");
+    if (listEl) {
+      var keys = Object.keys(byDay).sort();
+      listEl.innerHTML = keys.map(function (k) {
+        var d = new Date(k + "T00:00:00");
+        var names = byDay[k].map(function (e) {
+          return '<b class="' + e.c + '">' + e.n + "</b>";
+        }).join(" · ");
+        return '<li><span class="dl">' + (d.getMonth() + 1) + "/" + d.getDate() + " (" + wdName(d) + ')</span><span class="nm">' + names + "</span></li>";
+      }).join("");
+    }
+
+    var undEl = $("#calUndated");
+    if (undEl) {
+      undEl.innerHTML = CAL_UNDATED.map(function (e) {
+        return '<li><span class="dot ' + e.c + '"></span><span>' + e.n +
+          ' <span class="why">' + CAL_CAT[e.c] + (e.a === "발표일 공지 없음" ? "" : " · " + e.a) + "</span></span>" +
+          '<span class="mt">~' +(e.m.slice(5).replace("-", "/")) + "</span></li>";
+      }).join("");
+    }
+  })();
 
   /* ---------- lounge memo ---------- */
   var MEMO_KEY = "songyujin.office.memo.v1";
