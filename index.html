@@ -278,6 +278,8 @@
   .cal-cell{min-height:76px;border-radius:12px;border:1px solid rgba(235,223,206,.9);background:#FBF7F0;padding:5px 4px;display:flex;flex-direction:column;gap:3px;overflow:hidden}
   .cal-cell.empty{background:transparent;border-style:dashed;border-color:rgba(235,223,206,.75)}
   .cal-cell.has{background:#FFFDF9;box-shadow:var(--shadow-sm)}
+  .cal-cell.today{outline:2.5px solid #D2554A;outline-offset:1px}
+  .cal-cell.today .cal-d{color:#C9483C;font-weight:800}
   .cal-cell.pub{border-color:#CBD9EE;background:#F5F8FE}
   .cal-cell.ig{border-color:#EFD0DA;background:#FEF7F9}
   .cal-cell.yt{border-color:#DAD0F0;background:#F8F6FE}
@@ -680,7 +682,7 @@
     <div class="sec-head">
       <div>
         <h2>📅 발표 캘린더</h2>
-        <p class="lead">11/30~12/1 이틀 동안 응모한 <b>134건</b>의 발표일을 한 장에 모았어요</p>
+        <p class="lead">11/30~12/2 사흘 동안 응모한 <b>166건</b>의 발표일을 한 장에 모았어요</p>
       </div>
       <span class="stamp">12월</span>
     </div>
@@ -688,14 +690,31 @@
     <div class="stats">
       <div class="stat">
         <span class="k">응모 완료</span>
-        <div class="v"><span class="num">134</span><span class="unit">건</span></div>
-        <p class="sub">공공기관 56 · 인스타 48<br>유튜브 21 · 기업 8 · 스레드 1</p>
+        <div class="v"><span class="num">166</span><span class="unit">건</span></div>
+        <p class="sub">공공기관 59 · 인스타 58<br>유튜브 25 · 기업 8 · 체험단 15 · 스레드 1</p>
       </div>
       <div class="stat">
         <span class="k">발표일 확정</span>
-        <div class="v"><span class="num">78</span><span class="unit">건</span></div>
-        <p class="sub">12/9에 17건<br>발표일 미정 56건은 아래에</p>
+        <div class="v"><span class="num">99</span><span class="unit">건</span></div>
+        <p class="sub">12/9에 18건<br>발표일 미정 67건은 아래에</p>
       </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h3>오늘(12/2 수) 발표 · 당첨 확인</h3>
+        <span class="hint">12:05 기준 당첨 0건</span>
+      </div>
+      <ul class="cal-und">
+        <li><span class="dot ct"></span><span>효자동기정떡 16개입 <span class="why">체험단 · 12월 2일 점심 DM</span></span><span class="mt">7명</span></li>
+        <li><span class="dot ig"></span><span>김소스 고구마칩 <span class="why">인스타 · DM 발표</span></span><span class="mt">20명</span></li>
+        <li><span class="dot ig"></span><span>원논엔드 립글로우 <span class="why">인스타 · DM 발표</span></span><span class="mt">30명</span></li>
+        <li><span class="dot ig"></span><span>청주무형유산 주소퀴즈 <span class="why">인스타 · BBQ 53명</span></span><span class="mt">53명</span></li>
+      </ul>
+      <p style="font-size:11.5px;color:var(--muted);margin-top:10px;line-height:1.65">
+        인스타 DM·메시지 요청함·알림함과 유튜브 알림함을 확인한 결과 오늘 도착한 당첨 안내는 없었어요.
+        효자동기정떡(점심 DM)·아트코드(12시 마감)는 시각이 남아 있어 18:00 루틴에서 다시 확인합니다.
+      </p>
     </div>
 
     <div class="card">
@@ -704,7 +723,7 @@
         <a class="hint" href="./december-prize-calendar.png" target="_blank" rel="noopener">원본 크게 보기 →</a>
       </div>
       <a href="./december-prize-calendar.png" target="_blank" rel="noopener" style="display:block;text-decoration:none">
-        <img src="./december-prize-calendar.png" alt="12월 경품 발표 캘린더 — 134건 응모 완료, 발표일 확정 78건"
+        <img src="./december-prize-calendar.png" alt="12월 경품 발표 캘린더 — 166건 응모 완료, 발표일 확정 99건"
              style="width:100%;height:auto;display:block;border-radius:16px;border:1px solid var(--line)">
       </a>
       <p style="font-size:11.5px;color:var(--muted);margin-top:10px;line-height:1.65">
@@ -715,13 +734,14 @@
     <div class="card">
       <div class="card-head">
         <h3>12월 발표 달력</h3>
-        <span class="hint">11/29 ~ 12/31 · 색 = 응모 채널</span>
+        <span class="hint">11/29 ~ 12/31 · 색 = 응모 채널 · 빨간 테두리 = 오늘</span>
       </div>
       <div class="cal-legend">
         <span><i style="background:#6B8EC2"></i>공공기관</span>
         <span><i style="background:#C97B94"></i>인스타</span>
         <span><i style="background:#8B7BC0"></i>유튜브</span>
         <span><i style="background:#C0914F"></i>기업</span>
+        <span><i style="background:#BE6A5C"></i>체험단</span>
         <span><i style="background:#4EA98F"></i>스레드</span>
       </div>
       <div class="cal-wd"><span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span></div>
@@ -731,14 +751,14 @@
     <div class="card">
       <div class="card-head">
         <h3>날짜별 발표 목록</h3>
-        <span class="hint">발표일이 확정된 78건</span>
+        <span class="hint">발표일이 확정된 99건</span>
       </div>
       <ul class="cal-list" id="calList"></ul>
     </div>
 
     <div class="card">
       <div class="card-head">
-        <h3>발표일 미정 56건</h3>
+        <h3>발표일 미정 67건</h3>
         <span class="hint">개별 DM·문자·홈페이지 공지로 안내</span>
       </div>
       <ul class="cal-und" id="calUndated"></ul>
@@ -937,8 +957,9 @@
 
 
   /* ---------- prize announcement calendar ---------- */
-  var CAL_CAT = { pub: "공공기관", ig: "인스타", yt: "유튜브", co: "기업", th: "스레드" };
+  var CAL_CAT = { pub: "공공기관", ig: "인스타", yt: "유튜브", co: "기업", ct: "체험단", th: "스레드" };
   var CAL_DATED = [
+    { d: "2026-12-02", n: "효자동기정떡 16개입", c: "ct", p: "기정떡 7명" },
     { d: "2026-12-02", n: "김소스 고구마칩", c: "ig", p: "고구마칩 20명" },
     { d: "2026-12-02", n: "원논엔드 립글로우", c: "ig", p: "립글로우 30명" },
     { d: "2026-12-02", n: "청주무형유산 주소퀴즈", c: "ig", p: "BBQ·메가 53명" },
@@ -947,22 +968,38 @@
     { d: "2026-12-03", n: "콘텐츠진흥원 수요조사", c: "pub", p: "배민 1만원 200명" },
     { d: "2026-12-03", n: "투어고 인사이트 4호 퀴즈", c: "pub", p: "올리브영 3천 50명" },
     { d: "2026-12-03", n: "한국관광공사 DMZ 테마관 만족도", c: "pub", p: "올리브영 1만원 100명" },
+    { d: "2026-12-04", n: "AFRESH 머슬핏 맨투맨", c: "ct", p: "맨투맨 10명" },
+    { d: "2026-12-04", n: "BLITHE 젤리크루 클렌저", c: "ct", p: "제품 20(+10)명" },
+    { d: "2026-12-04", n: "바렐리 하트포켓 무드듀", c: "ct", p: "립앤치크 30명" },
+    { d: "2026-12-04", n: "풀무원 김치냉장고 148L", c: "ig", p: "김치냉장고 1·김장클래스 3명" },
     { d: "2026-12-04", n: "한국여성재단 온빛모아", c: "ig", p: "세럼·쿠션 30명" },
     { d: "2026-12-04", n: "국가정상화 교복제도", c: "yt", p: "장보기 3만 등 28명" },
     { d: "2026-12-04", n: "국가정상화 하천·계곡", c: "yt", p: "장보기 3만 등 35명" },
     { d: "2026-12-04", n: "기상청 디지털 중기예보", c: "yt", p: "치킨 20명" },
     { d: "2026-12-04", n: "동원그룹 세상의 필요 EP.21", c: "yt", p: "커피 10·치킨 1명" },
+    { d: "2026-12-04", n: "자이TV 별내자이 더 스타 공유", c: "yt", p: "다이슨·GS25 등 81명" },
     { d: "2026-12-05", n: "거창군 소개 이벤트", c: "yt", p: "네이버페이 1만 50명" },
+    { d: "2026-12-07", n: "겨울은 길고 서평단", c: "ct", p: "도서 10명" },
+    { d: "2026-12-07", n: "데미샘목장 그릭요거트", c: "ct", p: "요거트" },
+    { d: "2026-12-07", n: "라운드라운드 모듈 파티션", c: "ct", p: "공간 맞춤 제품" },
+    { d: "2026-12-07", n: "럭시즘 시카 토너", c: "ct", p: "본품 10명" },
+    { d: "2026-12-07", n: "블룸타이드 포켓 블러쉬", c: "ct", p: "제품 100명" },
+    { d: "2026-12-07", n: "싯다르타 서평단", c: "ct", p: "도서 10명" },
+    { d: "2026-12-07", n: "젊은 베르테르의 슬픔 서평단", c: "ct", p: "도서 10명" },
     { d: "2026-12-07", n: "KINSE 웰니스 습관", c: "ig", p: "발리 4박6일 등 201명" },
     { d: "2026-12-07", n: "메디카코리아 술자리 에피소드", c: "ig", p: "주당의비결 50명" },
     { d: "2026-12-07", n: "지그재그 블프", c: "ig", p: "1만 포인트 100명" },
+    { d: "2026-12-07", n: "지역문화진흥원 로컬100", c: "ig", p: "메가MGC 5천 40명" },
+    { d: "2026-12-07", n: "카카오뱅크 스텔스통장 봉인술", c: "ig", p: "BBQ 30명" },
     { d: "2026-12-07", n: "한국전력 전력퀴즈", c: "pub", p: "투썸 아메리카노" },
     { d: "2026-12-07", n: "화성여행 겨울 여행지 추천", c: "pub", p: "네이버페이 65명" },
     { d: "2026-12-07", n: "국토교통부 감사 캠페인", c: "yt", p: "배민 1만원 500명" },
+    { d: "2026-12-08", n: "오사쯔 버터 군고구마", c: "ct", p: "16개입 20명" },
     { d: "2026-12-08", n: "서울콘 이모지 이벤트", c: "ig", p: "메가커피 5천 50명" },
     { d: "2026-12-08", n: "정부 베이커리", c: "ig", p: "3천원 30명" },
     { d: "2026-12-08", n: "정부 장보기", c: "ig", p: "5천원 30명" },
     { d: "2026-12-08", n: "정부 주유권", c: "ig", p: "3천원 30명" },
+    { d: "2026-12-08", n: "한국저작권위원회 교육주제 추천", c: "ig", p: "네이버페이 5천 50명" },
     { d: "2026-12-08", n: "공공디자인 초성퀴즈", c: "pub", p: "메가MGC 100명" },
     { d: "2026-12-08", n: "제주관광공사 VISIT JEJU 만족도", c: "pub", p: "네이버페이 2만 15명" },
     { d: "2026-12-08", n: "신협중앙회 초겨울 댓글", c: "yt", p: "치킨세트 15명" },
@@ -984,6 +1021,7 @@
     { d: "2026-12-09", n: "지역문화진흥원 만족도", c: "pub", p: "커피 500명" },
     { d: "2026-12-09", n: "한국건강증진개발원 SNS 만족도", c: "pub", p: "투썸 50명" },
     { d: "2026-12-09", n: "백호돌이TV 만족도", c: "yt", p: "굽네·네이버페이 45명" },
+    { d: "2026-12-09", n: "코오롱 #EVENT 노래 급습", c: "yt", p: "헬리녹스 1·네이버페이 30명" },
     { d: "2026-12-10", n: "연암공과대 초성퀴즈", c: "ig", p: "메가커피 100명" },
     { d: "2026-12-10", n: "용인특례시의회 숨은 의회용어", c: "ig", p: "할리스 디저트 20명" },
     { d: "2026-12-10", n: "서울시가족센터 한울타리 굿바이", c: "pub", p: "카페 1만원 100명" },
@@ -1001,9 +1039,12 @@
     { d: "2026-12-13", n: "한국은행 2027 캘린더", c: "ig", p: "캘린더 100명" },
     { d: "2026-12-14", n: "국립중앙도서관 만족도", c: "pub", p: "커피 100명" },
     { d: "2026-12-14", n: "대구오페라하우스 SNS 만족도", c: "pub", p: "배민 1만 10·커피 30명" },
+    { d: "2026-12-14", n: "송파구 송파TV 만족도", c: "pub", p: "마샬 스피커 53명" },
     { d: "2026-12-14", n: "경기도 통큰세일 소문내기", c: "th", p: "자담치킨 100명" },
+    { d: "2026-12-15", n: "논산시 양촌곶감 개수 맞히기", c: "ig", p: "네이버페이 1만 40명" },
     { d: "2026-12-15", n: "충남문화포털 만족도", c: "pub", p: "투썸 커피 460명" },
     { d: "2026-12-16", n: "키움증권 BBQ", c: "co", p: "BBQ 세트 300명" },
+    { d: "2026-12-16", n: "신라 미남 해적전 사전서평단", c: "ct", p: "가제본 등 50명" },
     { d: "2026-12-16", n: "질병관리청 한랭질환 예방수칙", c: "ig", p: "GS25 5천원 10명" },
     { d: "2026-12-16", n: "부산 연제구청 의견", c: "pub", p: "텐퍼센트 150명" },
     { d: "2026-12-16", n: "호주청정우 채고의 식탁 S3", c: "yt", p: "와규세트 등 32명" },
@@ -1074,7 +1115,18 @@
     { n: "원주시 누리집 만족도", c: "pub", a: "발표일 공지 없음", m: "2026-12-09" },
     { n: "용산구 자치이음 페스타 우승팀", c: "pub", a: "발표회 후 7일 내 개별 발송", m: "2026-12-04" },
     { n: "한국한의약진흥원 NCKM 만족도", c: "pub", a: "발표일 공지 없음", m: "2026-12-02" },
-    { n: "고용노동부 AI시대 정책 질문", c: "pub", a: "12월 중 개별 안내", m: "2026-12-08" }
+    { n: "고용노동부 AI시대 정책 질문", c: "pub", a: "12월 중 개별 안내", m: "2026-12-08" },
+    { n: "인사혁신처×해경청 인사처TV 응원", c: "yt", a: "발표일 공지 없음", m: "2026-12-03" },
+    { n: "경남문화예술진흥원 SNS 만족도", c: "pub", a: "발표일 공지 없음", m: "2026-12-04" },
+    { n: "행정안전부 연기감지기", c: "ig", a: "발표일 공지 없음", m: "2026-12-04" },
+    { n: "GKL 숨은 치비언", c: "ig", a: "발표일 공지 없음", m: "2026-12-06" },
+    { n: "부산시 안전하이소 단어", c: "ig", a: "발표일 공지 없음", m: "2026-12-04" },
+    { n: "진천 국가대표선수촌 퀴즈", c: "ig", a: "발표일 공지 없음", m: "2026-12-03" },
+    { n: "김해문화관광재단 SNS 구독", c: "ig", a: "발표일 공지 없음", m: "2026-12-03" },
+    { n: "한국산업기술진흥원 KIAT 만족도", c: "pub", a: "발표일 공지 없음", m: "2026-12-02" },
+    { n: "전력거래소 KPX 4행시", c: "yt", a: "발표일 공지 없음", m: "2026-12-02" },
+    { n: "아트코드 말차 인텐시파이어", c: "ct", a: "발표일 공지 없음", m: "2026-12-02" },
+    { n: "조류와 틈 블렌딩 티", c: "ct", a: "DM 개별 안내", m: "2026-12-05" }
   ];
 
   (function renderCalendar() {
@@ -1103,11 +1155,12 @@
       var top = "";
       Object.keys(tally).forEach(function (c) { if (!top || tally[c] > tally[top]) { top = c; } });
       var cls = "cal-cell" + (evs.length ? " has " + top : (wd === 0 ? " sun" : wd === 6 ? " sat" : ""));
+      if (key(d) === "2026-12-02") { cls += " today"; }
       var label = (d.getMonth() === 10 ? "11/" : "") + d.getDate();
       var tip = evs.length ? evs.map(function (e) { return e.n; }).join(", ") : "";
       html += '<div class="' + cls + '" title="' + tip + '">';
       html += '<div class="cal-d' + (wd === 0 ? " sun" : wd === 6 ? " sat" : "") + '">' + label + "</div>";
-      if (evs.length) { html += '<span class="cal-n">' + evs.length + "건</span>"; }
+      if (evs.length) { html += '<span class="cal-n">' + evs.length + "건" + (key(d) === "2026-12-02" ? " · 오늘" : "") + "</span>"; }
       evs.slice(0, 3).forEach(function (e) {
         html += '<span class="cev ' + e.c + '">' + e.n + "</span>";
       });
